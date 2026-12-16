@@ -32,4 +32,12 @@ public:
     void setFecha(const Fecha& nuevaFecha);
     void setMotivo(const std::string& nuevoMotivo);
     void setEstado(const std::string& nuevoEstado);
-}
+
+    std::string aTexto() const;
+
+    bool operator<(const Cita& otra) const;
+};
+
+std::ostream& operator<<(std::ostream& os, const Cita& c);
+
+#endif
