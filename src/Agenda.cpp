@@ -40,8 +40,6 @@ Agenda::~Agenda() {
     for (size_t i = 0; i < personas.size(); i++) delete personas[i];
 }
 
-// ---------- Lectura por teclado ----------
-
 string Agenda::leerLinea(string mensaje) {
     string texto;
     cout << mensaje;
@@ -87,7 +85,6 @@ bool Agenda::leerFecha(Fecha& fecha) {
     return true;
 }
 
-// ---------- Busquedas ----------
 
 Persona* Agenda::buscarPorDni(string dni) {
     for (size_t i = 0; i < personas.size(); i++) {
@@ -115,7 +112,6 @@ Cita* Agenda::buscarCita(string codigo) {
     return NULL;
 }
 
-// Un medico esta ocupado si ya tiene otra cita no cancelada a la misma hora
 bool Agenda::medicoOcupado(string dniMedico, Fecha fecha, string codigoIgnorado) {
     for (size_t i = 0; i < citas.size(); i++) {
         if (citas[i].getCodigo() != codigoIgnorado &&
@@ -138,7 +134,7 @@ bool Agenda::personaTieneCitas(string dni) {
     return false;
 }
 
-// ---------- Personas ----------
+
 
 void Agenda::registrarPersona() {
     cout << "\n--- Registrar persona ---\n";
@@ -205,7 +201,6 @@ void Agenda::listarPersonas() {
     for (size_t i = 0; i < personas.size(); i++) personas[i]->mostrar();
 }
 
-// ---------- Citas ----------
 
 void Agenda::registrarCita() {
     cout << "\n--- Registrar cita ---\n";
@@ -306,7 +301,6 @@ void Agenda::eliminarCita(string codigo) {
     cout << "No existe una cita con el codigo " << codigo << ".\n";
 }
 
-// Ordenamiento burbuja por fecha (si hay empate, por codigo)
 void Agenda::ordenar(vector<Cita>& lista) {
     for (size_t i = 0; i < lista.size(); i++) {
         for (size_t j = 0; j + 1 < lista.size() - i; j++) {
@@ -348,7 +342,6 @@ void Agenda::guardar() {
 void Agenda::cargar() {
     string linea;
 
-    // --- personas ---
     ifstream entradaPersonas(archivoPersonas.c_str());
     if (!entradaPersonas) {
         cout << "Aviso: no existe '" << archivoPersonas << "'. Se inicia sin personas.\n";
@@ -373,7 +366,6 @@ void Agenda::cargar() {
         }
     }
 
-    // --- citas ---
     ifstream entradaCitas(archivoCitas.c_str());
     if (!entradaCitas) {
         cout << "Aviso: no existe '" << archivoCitas << "'. Se inicia sin citas.\n";
@@ -407,7 +399,6 @@ void Agenda::cargar() {
          << citas.size() << " citas.\n";
 }
 
-// ---------- Reporte ----------
 
 void Agenda::generarReporte() {
     ofstream salida(archivoReporte.c_str());
@@ -443,7 +434,6 @@ void Agenda::generarReporte() {
            << "CITAS POR MEDICO (ordenadas por fecha)\n"
            << "----------------------------------------\n";
 
-    // copia ordenada para no alterar el orden de la lista original
     vector<Cita> ordenadas = citas;
     ordenar(ordenadas);
 

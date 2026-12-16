@@ -9,7 +9,7 @@
 
 class Agenda {
 private:
-    vector<Persona*> personas;   // pacientes y medicos
+    vector<Persona*> personas;  
     vector<Cita> citas;
 
     string archivoPersonas;
@@ -28,7 +28,7 @@ public:
     Agenda();
     ~Agenda();
 
-    // Lectura de datos por teclado (tambien las usa main)
+   
     static string leerLinea(string mensaje);
     static int leerEntero(string mensaje, int minimo, int maximo);
 

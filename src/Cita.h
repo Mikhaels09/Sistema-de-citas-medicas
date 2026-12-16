@@ -12,7 +12,7 @@ private:
     Paciente* paciente;
     Medico* medico;
     string motivo;
-    string estado;      // Pendiente, Atendida o Cancelada
+    string estado;    
 
 public:
     Cita(string codigo, Fecha fecha, Paciente* paciente, Medico* medico,
@@ -30,8 +30,8 @@ public:
     void setEstado(string nuevoEstado);
 
     void mostrar() const;
-    string aTexto() const;                  // linea para guardar en el archivo
-    bool esAnterior(const Cita& otra) const; // para ordenar por fecha
+    string aTexto() const;                 
+    bool esAnterior(const Cita& otra) const; 
 };
 
 #endif

@@ -28,7 +28,6 @@ bool Fecha::esValida() const {
     return dia >= 1 && dia <= maxDias;
 }
 
-// Agrega un cero a la izquierda si el numero tiene un solo digito
 static string dosDigitos(int n) {
     if (n < 10) return "0" + to_string(n);
     return to_string(n);

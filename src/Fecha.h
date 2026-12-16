@@ -18,7 +18,7 @@ public:
     int getMinuto() const;
 
     bool esValida() const;
-    string aTexto() const;                 // dd/mm/aaaa hh:mm
+    string aTexto() const;                
     bool esAnterior(const Fecha& otra) const;
     bool esIgual(const Fecha& otra) const;
 };
