@@ -6,3 +6,4 @@ PACIENTE|49567012|Lucia Vargas Apaza|952999000|19|Ninguno
 MEDICO|30123456|Dr. Jorge Salas Pinto|951000111|Medicina General|CMP-10234
 MEDICO|30234567|Dra. Marta Ibanez Cruz|951000222|Pediatria|CMP-20456
 MEDICO|30345678|Dr. Pablo Rivas Leon|951000333|Cardiologia|CMP-30678
+MEDICO|61518814|Mauricio Alex Felix Camacho|914190879|Neurocirujano|678945
