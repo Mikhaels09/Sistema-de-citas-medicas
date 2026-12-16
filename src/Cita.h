@@ -21,3 +21,15 @@ public:
     Cita(const std::string& codigo, const Fecha& fecha,
          Paciente* paciente, Medico* medico,
          const std::string& motivo, const std::string& estado = "Pendiente");
+ 
+    std::string getCodigo() const;
+    const Fecha& getFecha() const;
+    Paciente* getPaciente() const;
+    Medico* getMedico() const;
+    std::string getMotivo() const;
+    std::string getEstado() const;
+
+    void setFecha(const Fecha& nuevaFecha);
+    void setMotivo(const std::string& nuevoMotivo);
+    void setEstado(const std::string& nuevoEstado);
+}
