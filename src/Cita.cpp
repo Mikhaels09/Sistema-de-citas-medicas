@@ -20,3 +20,28 @@ std::string Cita::getEstado() const { return estado; }
 void Cita::setFecha(const Fecha& nuevaFecha) { fecha = nuevaFecha; }
 void Cita::setMotivo(const std::string& nuevoMotivo) { motivo = nuevoMotivo; }
 void Cita::setEstado(const std::string& nuevoEstado) { estado = nuevoEstado; }
+
+std::string Cita::aTexto() const {
+    std::ostringstream linea;
+    linea << codigo << '|' << fecha.getDia() << '|' << fecha.getMes() << '|'
+          << fecha.getAnio() << '|' << fecha.getHora() << '|'
+          << fecha.getMinuto() << '|' << paciente->getDni() << '|'
+          << medico->getDni() << '|' << motivo << '|' << estado;
+    return linea.str();
+}
+
+bool Cita::operator<(const Cita& otra) const {
+    if (fecha == otra.fecha) return codigo < otra.codigo;
+    return fecha < otra.fecha;
+}
+
+std::ostream& operator<<(std::ostream& os, const Cita& c) {
+    os << c.getCodigo() << " | " << c.getFecha().aTexto()
+       << " | Paciente: " << c.getPaciente()->getNombre()
+       << " (" << c.getPaciente()->getDni() << ")"
+       << " | Medico: " << c.getMedico()->getNombre()
+       << " (" << c.getMedico()->getEspecialidad() << ")"
+       << " | Motivo: " << c.getMotivo()
+       << " | Estado: " << c.getEstado();
+    return os;
+}
