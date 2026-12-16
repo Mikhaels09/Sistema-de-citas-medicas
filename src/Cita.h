@@ -1,43 +1,37 @@
 #ifndef CITA_H
 #define CITA_H
 
-#include <iostream>
-#include <string>
-
 #include "Fecha.h"
 #include "Paciente.h"
 #include "Medico.h"
 
 class Cita {
 private:
-    std::string codigo;
+    string codigo;
     Fecha fecha;
     Paciente* paciente;
     Medico* medico;
-    std::string motivo;
-    std::string estado;
+    string motivo;
+    string estado;      // Pendiente, Atendida o Cancelada
 
 public:
-    Cita(const std::string& codigo, const Fecha& fecha,
-         Paciente* paciente, Medico* medico,
-         const std::string& motivo, const std::string& estado = "Pendiente");
- 
-    std::string getCodigo() const;
-    const Fecha& getFecha() const;
+    Cita(string codigo, Fecha fecha, Paciente* paciente, Medico* medico,
+         string motivo, string estado);
+
+    string getCodigo() const;
+    Fecha getFecha() const;
     Paciente* getPaciente() const;
     Medico* getMedico() const;
-    std::string getMotivo() const;
-    std::string getEstado() const;
+    string getMotivo() const;
+    string getEstado() const;
 
-    void setFecha(const Fecha& nuevaFecha);
-    void setMotivo(const std::string& nuevoMotivo);
-    void setEstado(const std::string& nuevoEstado);
+    void setFecha(Fecha nuevaFecha);
+    void setMotivo(string nuevoMotivo);
+    void setEstado(string nuevoEstado);
 
-    std::string aTexto() const;
-
-    bool operator<(const Cita& otra) const;
+    void mostrar() const;
+    string aTexto() const;                  // linea para guardar en el archivo
+    bool esAnterior(const Cita& otra) const; // para ordenar por fecha
 };
-
-std::ostream& operator<<(std::ostream& os, const Cita& c);
 
 #endif

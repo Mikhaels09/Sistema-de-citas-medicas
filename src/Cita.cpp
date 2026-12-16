@@ -1,47 +1,40 @@
 #include "Cita.h"
-#include <sstream>
-#include <stdexcept>
 
-Cita::Cita(const std::string& c, const Fecha& f, Paciente* p, Medico* m,
-           const std::string& mot, const std::string& est)
-    : codigo(c), fecha(f), paciente(p), medico(m), motivo(mot), estado(est) {
-    if (paciente == nullptr || medico == nullptr) {
-        throw std::invalid_argument("Una cita necesita paciente y medico");
-    }
+Cita::Cita(string c, Fecha f, Paciente* p, Medico* m, string mot, string est) {
+    codigo = c;
+    fecha = f;
+    paciente = p;
+    medico = m;
+    motivo = mot;
+    estado = est;
 }
 
-std::string Cita::getCodigo() const { return codigo; }
-const Fecha& Cita::getFecha() const { return fecha; }
+string Cita::getCodigo() const { return codigo; }
+Fecha Cita::getFecha() const { return fecha; }
 Paciente* Cita::getPaciente() const { return paciente; }
 Medico* Cita::getMedico() const { return medico; }
-std::string Cita::getMotivo() const { return motivo; }
-std::string Cita::getEstado() const { return estado; }
+string Cita::getMotivo() const { return motivo; }
+string Cita::getEstado() const { return estado; }
 
-void Cita::setFecha(const Fecha& nuevaFecha) { fecha = nuevaFecha; }
-void Cita::setMotivo(const std::string& nuevoMotivo) { motivo = nuevoMotivo; }
-void Cita::setEstado(const std::string& nuevoEstado) { estado = nuevoEstado; }
+void Cita::setFecha(Fecha nuevaFecha) { fecha = nuevaFecha; }
+void Cita::setMotivo(string nuevoMotivo) { motivo = nuevoMotivo; }
+void Cita::setEstado(string nuevoEstado) { estado = nuevoEstado; }
 
-std::string Cita::aTexto() const {
-    std::ostringstream linea;
-    linea << codigo << '|' << fecha.getDia() << '|' << fecha.getMes() << '|'
-          << fecha.getAnio() << '|' << fecha.getHora() << '|'
-          << fecha.getMinuto() << '|' << paciente->getDni() << '|'
-          << medico->getDni() << '|' << motivo << '|' << estado;
-    return linea.str();
+void Cita::mostrar() const {
+    cout << codigo << " | " << fecha.aTexto()
+         << " | Paciente: " << paciente->getNombre() << " (" << paciente->getDni() << ")"
+         << " | Medico: " << medico->getNombre() << " (" << medico->getEspecialidad() << ")"
+         << " | Motivo: " << motivo << " | Estado: " << estado << endl;
 }
 
-bool Cita::operator<(const Cita& otra) const {
-    if (fecha == otra.fecha) return codigo < otra.codigo;
-    return fecha < otra.fecha;
+string Cita::aTexto() const {
+    return codigo + "|" + to_string(fecha.getDia()) + "|" + to_string(fecha.getMes()) +
+           "|" + to_string(fecha.getAnio()) + "|" + to_string(fecha.getHora()) +
+           "|" + to_string(fecha.getMinuto()) + "|" + paciente->getDni() +
+           "|" + medico->getDni() + "|" + motivo + "|" + estado;
 }
 
-std::ostream& operator<<(std::ostream& os, const Cita& c) {
-    os << c.getCodigo() << " | " << c.getFecha().aTexto()
-       << " | Paciente: " << c.getPaciente()->getNombre()
-       << " (" << c.getPaciente()->getDni() << ")"
-       << " | Medico: " << c.getMedico()->getNombre()
-       << " (" << c.getMedico()->getEspecialidad() << ")"
-       << " | Motivo: " << c.getMotivo()
-       << " | Estado: " << c.getEstado();
-    return os;
+bool Cita::esAnterior(const Cita& otra) const {
+    if (fecha.esIgual(otra.fecha)) return codigo < otra.codigo;
+    return fecha.esAnterior(otra.fecha);
 }

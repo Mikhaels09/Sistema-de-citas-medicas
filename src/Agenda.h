@@ -1,64 +1,49 @@
 #ifndef AGENDA_H
 #define AGENDA_H
 
-#include <memory>
-#include <string>
 #include <vector>
-
-#include "Fecha.h"
 #include "Persona.h"
 #include "Paciente.h"
 #include "Medico.h"
 #include "Cita.h"
 
-
 class Agenda {
 private:
-    std::vector<std::unique_ptr<Persona>> personas;
-    std::vector<Cita> citas;
+    vector<Persona*> personas;   // pacientes y medicos
+    vector<Cita> citas;
 
-    std::string archivoPersonas;
-    std::string archivoCitas;
-    std::string archivoReporte;
+    string archivoPersonas;
+    string archivoCitas;
+    string archivoReporte;
 
-    static std::string limpiar(std::string texto);
-    static std::string leerLinea(const std::string& mensaje);
-    static int leerEntero(const std::string& mensaje, int minimo, int maximo);
-    static bool soloDigitos(const std::string& texto);
-    static bool dniValido(const std::string& dni);
-    static std::vector<std::string> dividir(const std::string& linea, char separador);
-    static std::unique_ptr<Fecha> leerFecha();
-
-
-    bool agregarPersona(std::unique_ptr<Persona> nueva);
-    Cita* buscarCita(const std::string& codigo);
-    bool medicoOcupado(const std::string& dniMedico, const Fecha& fecha,
-                       const std::string& codigoIgnorado) const;
-    bool personaTieneCitas(const std::string& dni) const;
+    Paciente* buscarPaciente(string dni);
+    Medico* buscarMedico(string dni);
+    Cita* buscarCita(string codigo);
+    bool medicoOcupado(string dniMedico, Fecha fecha, string codigoIgnorado);
+    bool personaTieneCitas(string dni);
+    void ordenar(vector<Cita>& lista);
+    bool leerFecha(Fecha& fecha);
 
 public:
-    explicit Agenda(const std::string& rutaPersonas = "data/personas.txt",
-                    const std::string& rutaCitas = "data/citas.txt",
-                    const std::string& rutaReporte = "reportes/reporte_citas.txt");
+    Agenda();
+    ~Agenda();
 
-    Agenda(const Agenda&) = delete;
-    Agenda& operator=(const Agenda&) = delete;
+    // Lectura de datos por teclado (tambien las usa main)
+    static string leerLinea(string mensaje);
+    static int leerEntero(string mensaje, int minimo, int maximo);
 
-    bool registrarPersona();
-    bool registrarCita();
-    Persona* buscarPorDni(const std::string& dni) const;
-    void listarPersonas() const;
-    void listarCitas() const;
-    void listar() const;  // personas + citas
-    bool modificarCita(const std::string& codigo);
-    bool eliminarCita(const std::string& codigo);
+    void registrarPersona();
+    void registrarCita();
+    Persona* buscarPorDni(string dni);
+    void listarPersonas();
+    void listarCitas();
+    void modificarCita(string codigo);
+    void eliminarCita(string codigo);
+    void eliminarPersona(string dni);
     void ordenarPorFecha();
-    bool guardar() const;
-    bool cargar();
-    bool generarReporte() const;
-
-
-    bool eliminarPersona(const std::string& dni);
+    void guardar();
+    void cargar();
+    void generarReporte();
 };
 
-#endif // AGENDA_H
+#endif

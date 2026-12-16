@@ -1,23 +1,21 @@
 #ifndef MEDICO_H
 #define MEDICO_H
-#include "Persona.h"     
+
+#include "Persona.h"
 
 class Medico : public Persona {
 private:
     string especialidad;
-    string cmp;          
+    string cmp;
 
 public:
-    Medico(const string& d, const string& n, const string& t,
-    const string& e, const string& c);
+    Medico(string dni, string nombre, string telefono, string especialidad, string cmp);
 
     string getEspecialidad() const;
     string getCmp() const;
-    void setEspecialidad(const string& nuevaEspecialidad);
-    void setCmp(const string& nuevoCmp);
 
     string getTipo() const;
-    void mostrar(ostream& os) const;
+    void mostrar() const;
     string aTexto() const;
 };
 

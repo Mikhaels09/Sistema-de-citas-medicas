@@ -1,0 +1,30 @@
+REPORTE DE AGENDA MEDICA
+========================================
+Pacientes registrados: 5
+Medicos registrados:   4
+Citas registradas:     10
+
+CITAS POR ESTADO
+----------------------------------------
+  Atendida: 2
+  Cancelada: 2
+  Pendiente: 6
+
+TOTAL DE CITAS: 10
+
+CITAS POR MEDICO (ordenadas por fecha)
+----------------------------------------
+Dr. Jorge Salas Pinto (Medicina General) - 5 cita(s)
+   C007 | 10/12/2026 09:00 | Luis Mamani Quispe | Resfrio | Atendida
+   C008 | 11/12/2026 10:00 | Rosa Flores Condori | Dolor de cabeza | Atendida
+   C001 | 14/12/2026 09:00 | Ana Torres Rojas | Control general | Pendiente
+   C002 | 14/12/2026 10:30 | Luis Mamani Quispe | Dolor de espalda | Pendiente
+   C010 | 17/12/2026 08:30 | Lucia Vargas Apaza | Certificado medico | Pendiente
+Dra. Marta Ibanez Cruz (Pediatria) - 2 cita(s)
+   C003 | 15/12/2026 08:00 | Rosa Flores Condori | Vacunacion | Pendiente
+   C004 | 15/12/2026 11:00 | Lucia Vargas Apaza | Fiebre persistente | Pendiente
+Dr. Pablo Rivas Leon (Cardiologia) - 3 cita(s)
+   C009 | 12/12/2026 16:00 | Carlos Ccopa Huanca | Electrocardiograma | Cancelada
+   C005 | 16/12/2026 09:30 | Carlos Ccopa Huanca | Chequeo cardiaco | Cancelada
+   C006 | 16/12/2026 15:00 | Ana Torres Rojas | Presion alta | Pendiente
+Mauricio Alex Felix Camacho (Neurocirujano) - 0 cita(s)

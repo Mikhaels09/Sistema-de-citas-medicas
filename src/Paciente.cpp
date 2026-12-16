@@ -1,42 +1,23 @@
-#include <sstream>        
 #include "Paciente.h"
 
-Paciente::Paciente(const string& d, const string& n, const string& t,
-	int e, const string& s)
+Paciente::Paciente(string d, string n, string t, int e, string s)
     : Persona(d, n, t) {
     edad = e;
     seguro = s;
 }
 
-int Paciente::getEdad() const {
-    return edad;
-}
+int Paciente::getEdad() const { return edad; }
+string Paciente::getSeguro() const { return seguro; }
 
-string Paciente::getSeguro() const {
-    return seguro;
-}
+string Paciente::getTipo() const { return "Paciente"; }
 
-void Paciente::setEdad(int nuevaEdad) {
-    edad = nuevaEdad;
-}
-
-void Paciente::setSeguro(const string& nuevoSeguro) {
-    seguro = nuevoSeguro;
-}
-
-string Paciente::getTipo() const {
-    return "Paciente";
-}
-
-void Paciente::mostrar(ostream& os) const {
-    os << "Paciente: " << getNombre() << " | DNI: " << getDni()
-    << " | Telefono: " << getTelefono() << " | Edad: " << edad
-    << " | Seguro: " << seguro;
+void Paciente::mostrar() const {
+    cout << "Paciente: " << getNombre() << " | DNI: " << getDni()
+         << " | Telefono: " << getTelefono() << " | Edad: " << edad
+         << " | Seguro: " << seguro << endl;
 }
 
 string Paciente::aTexto() const {
-    ostringstream linea;
-    linea << getTipo() << ';' << getDni() << ';' << getNombre() << ';'
-    << getTelefono() << ';' << edad << ';' << seguro;
-    return linea.str();
+    return "PACIENTE|" + getDni() + "|" + getNombre() + "|" + getTelefono() +
+           "|" + to_string(edad) + "|" + seguro;
 }

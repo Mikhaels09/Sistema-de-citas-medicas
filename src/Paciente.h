@@ -1,23 +1,21 @@
 #ifndef PACIENTE_H
 #define PACIENTE_H
+
 #include "Persona.h"
 
 class Paciente : public Persona {
 private:
-    int edad;       
+    int edad;
     string seguro;
 
 public:
-    Paciente(const string& d, const string& n, const string& t,
-    int e, const string& s);
+    Paciente(string dni, string nombre, string telefono, int edad, string seguro);
 
     int getEdad() const;
     string getSeguro() const;
-    void setEdad(int nuevaEdad);
-    void setSeguro(const string& nuevoSeguro);
 
     string getTipo() const;
-    void mostrar(ostream& os) const;
+    void mostrar() const;
     string aTexto() const;
 };
 
