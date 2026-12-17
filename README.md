@@ -19,7 +19,7 @@ Felix Camacho Mauricio Alex – GitHub: [@mfelixc](https://github.com/mfelixc)
 
 El informe final del proyecto fue elaborado colaborativamente mediante Google Docs.
 
-Enlace al informe: [Agregar aquí el enlace de Google Docs]
+Enlace al informe: [Informe final en Google Docs](https://docs.google.com/document/d/ID_DEL_DOCUMENTO/edit)
 
 4. Problema abordado y solución implementada
 
